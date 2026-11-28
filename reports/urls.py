@@ -61,6 +61,8 @@ urlpatterns = [
     # Admin dashboard & Analytics
     path('admin-dashboard/', views.admin_dashboard, name='admin_dashboard'),
     path('sales-chart/', views.sales_chart_view, name='sales_chart'),
+    
+    ## Particular docor appoinments and view methods
     path(
     'my-appointments/',
     views.my_appointments,

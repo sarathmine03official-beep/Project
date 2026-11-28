@@ -176,6 +176,7 @@ class CustomAuthenticationForm(AuthenticationForm):
                 field.widget.attrs.update({'class':base_classes})
 
 
+## Particular docor appoinments and view methods
 class DoctorBookingForm(forms.ModelForm):
 
     class Meta:

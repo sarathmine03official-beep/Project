@@ -329,6 +329,7 @@ def product_detail(request, id):
     return render(request, 'product_detail.html', {'product': product})
 
 
+## Particular docor appoinments and view methods
 # Special Doctor Appoinments methods
 from .models import Doctor, DoctorBooking
 

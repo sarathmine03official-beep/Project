@@ -58,6 +58,7 @@ class Product(models.Model):
     def __str__(self):
         return self.name
     
+## Particular docor appoinments and view methods
 # Special Doctor Appoinments methods  
 class Doctor(models.Model):
     name = models.CharField(max_length=100)
