@@ -11,9 +11,11 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env", override=True)
 
 
 # Quick-start development settings - unsuitable for production
@@ -26,13 +28,6 @@ SECRET_KEY = 'django-insecure-=agmsu^zj1e#t#&-u2-sj0)jel)9!+@+*f2$5$##fipf#18_rd
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
-
-###
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
 
 # Application definition
 
@@ -156,9 +151,7 @@ MEDIA_ROOT =os.path.join(BASE_DIR, 'media')
 # MEDIA_URL = '/media/'
 # MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # end
-# Load .env file with override
-from dotenv import load_dotenv
-load_dotenv(BASE_DIR / ".env", override=True)
+# .env is loaded at the top of settings.py before env-dependent settings.
 
 
 
@@ -195,15 +188,26 @@ STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
-CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': os.environ.get('CLOUDINARY_CLOUD_NAME'),
-    'API_KEY': os.environ.get('CLOUDINARY_API_KEY'),
-    'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET'),
-}
+CLOUDINARY_CLOUD_NAME = (os.environ.get('CLOUDINARY_CLOUD_NAME') or '').strip()
+CLOUDINARY_API_KEY = (os.environ.get('CLOUDINARY_API_KEY') or '').strip()
+CLOUDINARY_API_SECRET = (os.environ.get('CLOUDINARY_API_SECRET') or '').strip()
+CLOUDINARY_URL = (os.environ.get('CLOUDINARY_URL') or '').strip()
+
+if CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET:
+    CLOUDINARY_STORAGE = {
+        'CLOUD_NAME': CLOUDINARY_CLOUD_NAME,
+        'API_KEY': CLOUDINARY_API_KEY,
+        'API_SECRET': CLOUDINARY_API_SECRET,
+    }
+    DEFAULT_MEDIA_BACKEND = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+elif CLOUDINARY_URL or os.environ.get('RENDER'):
+    DEFAULT_MEDIA_BACKEND = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+else:
+    DEFAULT_MEDIA_BACKEND = 'django.core.files.storage.FileSystemStorage'
 
 STORAGES = {
     'default': {
-        'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage',
+        'BACKEND': DEFAULT_MEDIA_BACKEND,
     },
     'staticfiles': {
         'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
