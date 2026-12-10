@@ -34,6 +34,7 @@
 
                     <img
                         src="{% if doctor.image %}{{ doctor.image.url }}{% else %}{% static 'docter/docter1.png' %}{% endif %}"
+                        onerror="this.onerror=null;this.src='{% static 'docter/docter1.png' %}';"
                         alt="Dr. {{ doctor.name }}"
                         class="w-full h-full object-cover"
                     >

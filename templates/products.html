@@ -26,6 +26,7 @@
 
                     <img
                         src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'h-icon/img1.png' %}{% endif %}"
+                        onerror="this.onerror=null;this.src='{% static 'h-icon/img1.png' %}';"
                         alt="{{ product.name }}"
                         class="w-full h-full object-cover
                                group-hover:scale-105

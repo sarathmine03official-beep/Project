@@ -10,7 +10,7 @@
   <div class="bg-white rounded-xl shadow-md p-4 mb-5">
     <div class="flex items-center gap-4">
       <!-- Product Image -->
-      <img src="{% if item.product.image %}{{ item.product.image.url }}{% else %}{% static 'h-icon/img1.png' %}{% endif %}" alt="{{ item.product.name }}" 
+      <img src="{% if item.product.image %}{{ item.product.image.url }}{% else %}{% static 'h-icon/img1.png' %}{% endif %}" onerror="this.onerror=null;this.src='{% static 'h-icon/img1.png' %}';" alt="{{ item.product.name }}" 
            class="w-24 h-24 rounded-lg object-cover border">
 
       <!-- Product Details -->

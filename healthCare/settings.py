@@ -199,9 +199,9 @@ if CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET:
         'API_KEY': CLOUDINARY_API_KEY,
         'API_SECRET': CLOUDINARY_API_SECRET,
     }
-    DEFAULT_MEDIA_BACKEND = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+    DEFAULT_MEDIA_BACKEND = 'healthCare.storage.PersistentMediaCloudinaryStorage'
 elif CLOUDINARY_URL or os.environ.get('RENDER'):
-    DEFAULT_MEDIA_BACKEND = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+    DEFAULT_MEDIA_BACKEND = 'healthCare.storage.PersistentMediaCloudinaryStorage'
 else:
     DEFAULT_MEDIA_BACKEND = 'django.core.files.storage.FileSystemStorage'
 

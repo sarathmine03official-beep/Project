@@ -11,10 +11,43 @@ from .models import (
 )
 
 # Product Model
-admin.site.register(Product)
+@admin.register(Product)
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ('name', 'category', 'price', 'stock', 'image_preview')
+    search_fields = ('name', 'category')
+    list_filter = ('category',)
+    readonly_fields = ('image_preview',)
+
+    def image_preview(self, obj):
+        if obj.image:
+            return format_html(
+                '<img src="{}" alt="{}" style="height:48px; width:48px; object-fit:cover; border-radius:6px;" />',
+                obj.image.url,
+                obj.name,
+            )
+        return "No image"
+
+    image_preview.short_description = 'Image'
+
 
 # Doctor Model
-admin.site.register(Doctor)
+@admin.register(Doctor)
+class DoctorAdmin(admin.ModelAdmin):
+    list_display = ('name', 'specialization', 'experience', 'hospital', 'image_preview')
+    search_fields = ('name', 'specialization', 'hospital')
+    list_filter = ('specialization',)
+    readonly_fields = ('image_preview',)
+
+    def image_preview(self, obj):
+        if obj.image:
+            return format_html(
+                '<img src="{}" alt="{}" style="height:48px; width:48px; object-fit:cover; border-radius:6px;" />',
+                obj.image.url,
+                obj.name,
+            )
+        return "No image"
+
+    image_preview.short_description = 'Image'
 
 # Goal and Activity
 admin.site.register(Goal)
