@@ -27,7 +27,11 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
+###
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
 
 
 # Application definition
@@ -190,10 +194,11 @@ else:
 STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+
 CLOUDINARY_STORAGE = {
-    'CLOUD_NAME': os.environ.get('klxto4jx'),
-    'API_KEY': os.environ.get('579365214643919'),
-    'API_SECRET': os.environ.get('pVtlPsVXwC_-IZlmp5e3NM0onTM'),
+    'CLOUD_NAME': os.environ.get('CLOUDINARY_CLOUD_NAME'),
+    'API_KEY': os.environ.get('CLOUDINARY_API_KEY'),
+    'API_SECRET': os.environ.get('CLOUDINARY_API_SECRET'),
 }
 
 STORAGES = {
