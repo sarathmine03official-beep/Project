@@ -669,11 +669,29 @@ def buy_now(request, product_id):
             'profile': profile,
         }
     )
-
+    
+from .models import Profile
 @login_required
 def order_summary(request, order_id):
-    order = get_object_or_404(Order, id=order_id, user=request.user)
-    return render(request, 'order_summary.html', {'order': order})
+
+    order = get_object_or_404(
+        Order,
+        id=order_id,
+        user=request.user
+    )
+
+    profile, created = Profile.objects.get_or_create(
+        user=request.user
+    )
+
+    return render(
+        request,
+        'order_summary.html',
+        {
+            'order': order,
+            'profile': profile,
+        }
+    )
 
 # Payment Integration methods
 @login_required
@@ -751,5 +769,4 @@ def sales_chart_view(request):
         'title': 'Product Sales Chart'
     }
     return render(request, 'admin/sales_chart.html', context)
-
 

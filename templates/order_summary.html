@@ -54,7 +54,7 @@
         {{ profile.phone }}
     </p>
 
-    <a href="{% url 'profile' %}?next={% url 'buy_now' product.id %}">
+    <a href="{% url 'profile' %}?next={% url 'order_summary' order.id %}">
         <button type="button">
             Change
         </button>
