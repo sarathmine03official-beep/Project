@@ -662,7 +662,6 @@ def buy_now(request, product_id):
     )
 
     quantity = 1
-
     total_price = product.price
 
     order = Order.objects.create(
