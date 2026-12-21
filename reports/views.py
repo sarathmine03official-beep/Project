@@ -9,7 +9,7 @@ from .forms import AppointmentForm
 from twilio.rest import Client
 from .models import Appointment, DoctorSchedule
 from django.contrib import messages
-from .forms import UserUpdateForm, GoalUpdateForm, ActivityForm, DoctorScheduleForm
+from .forms import GoalUpdateForm, ActivityForm, DoctorScheduleForm
 from .models import Product
 
 
