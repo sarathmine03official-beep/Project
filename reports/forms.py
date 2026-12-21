@@ -8,19 +8,19 @@ from django.contrib.auth.models import User
 from .models import Goal, Activity
 from .models import HealthCheckup
 
-class UserUpdateForm(forms.ModelForm):
-    phone_number = forms.CharField(
-        max_length=15,
-        required=False
-    )
+# class UserUpdateForm(forms.ModelForm):
+#     phone_number = forms.CharField(
+#         max_length=15,
+#         required=False
+#     )
 
-    address = forms.CharField(
-        widget=forms.Textarea,
-        required=False
-    )
-    class Meta:
-        model = User
-        fields = ['first_name', 'last_name', 'email']
+#     address = forms.CharField(
+#         widget=forms.Textarea,
+#         required=False
+#     )
+#     class Meta:
+#         model = User
+#         fields = ['first_name', 'last_name', 'email']
         
 
 
