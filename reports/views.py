@@ -638,8 +638,7 @@ def remove_from_cart(request, product_id):
 # final order summary Buy methods
 from .models import Order
 from decimal import Decimal
-from .models import Product, Profile     
-@login_required
+from .models import Product, Profile
 # def buy_now(request, product_id):
 #     product = get_object_or_404(Product, id=product_id)
 #     discount_rate = Decimal('0.12')
@@ -652,6 +651,7 @@ from .models import Product, Profile
 #         phone="User’s saved phone"
 #     )
 #     return redirect('order_summary', order_id=order.id)
+from .models import Product, Profile, Order
 @login_required
 def buy_now(request, product_id):
 
@@ -661,13 +661,22 @@ def buy_now(request, product_id):
         user=request.user
     )
 
-    return render(
-        request,
-        'order_summary.html',
-        {
-            'product': product,
-            'profile': profile,
-        }
+    quantity = 1
+
+    total_price = product.price
+
+    order = Order.objects.create(
+        user=request.user,
+        product=product,
+        quantity=quantity,
+        total_price=total_price,
+        address=profile.address,
+        phone=profile.phone,
+    )
+
+    return redirect(
+        'order_summary',
+        order_id=order.id
     )
     
 from .models import Profile
