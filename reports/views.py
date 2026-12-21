@@ -134,24 +134,71 @@ def delete_activity(request, activity_id):
 
 
 
+# @login_required
+# def profile(request):
+#     if request.method == 'POST':
+#         user_form = UserUpdateForm(request.POST, instance=request.user)
+#         if user_form.is_valid():
+#             user_form.save()
+#             messages.success(request, 'Your profile has been updated!')
+#             return redirect('profile')
+#     else:
+#         user_form = UserUpdateForm(instance=request.user)
+
+#     context = {
+#         'title': 'Profile',
+#         'user_form': user_form,
+#     }
+#     return render(request, 'profile.html', context)
+
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect
+
+from .models import Profile
+from .forms import ProfileForm
+
+
 @login_required
-def profile(request):
+def profile_view(request):
+
+    profile, created = Profile.objects.get_or_create(
+        user=request.user
+    )
+
+    next_url = request.GET.get('next') or request.POST.get('next')
+
     if request.method == 'POST':
-        user_form = UserUpdateForm(request.POST, instance=request.user)
-        if user_form.is_valid():
-            user_form.save()
-            messages.success(request, 'Your profile has been updated!')
+
+        form = ProfileForm(
+            request.POST,
+            instance=profile,
+            user=request.user
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            if next_url:
+                return redirect(next_url)
+
             return redirect('profile')
+
     else:
-        user_form = UserUpdateForm(instance=request.user)
 
-    context = {
-        'title': 'Profile',
-        'user_form': user_form,
-    }
-    return render(request, 'profile.html', context)
+        form = ProfileForm(
+            instance=profile,
+            user=request.user
+        )
 
-
+    return render(
+        request,
+        'profile.html',
+        {
+            'form': form,
+            'next': next_url,
+        }
+    )
 
 @login_required
 def goal_update(request):
@@ -590,20 +637,38 @@ def remove_from_cart(request, product_id):
 
 # final order summary Buy methods
 from .models import Order
-from decimal import Decimal          
+from decimal import Decimal
+from .models import Product, Profile     
+@login_required
+# def buy_now(request, product_id):
+#     product = get_object_or_404(Product, id=product_id)
+#     discount_rate = Decimal('0.12')
+#     total_price = product.price - (product.price * discount_rate)  # example discount
+#     order = Order.objects.create(
+#         user=request.user,
+#         product=product,
+#         total_price=total_price,
+#         address="User’s saved address",
+#         phone="User’s saved phone"
+#     )
+#     return redirect('order_summary', order_id=order.id)
 @login_required
 def buy_now(request, product_id):
-    product = get_object_or_404(Product, id=product_id)
-    discount_rate = Decimal('0.12')
-    total_price = product.price - (product.price * discount_rate)  # example discount
-    order = Order.objects.create(
-        user=request.user,
-        product=product,
-        total_price=total_price,
-        address="User’s saved address",
-        phone="User’s saved phone"
+
+    product = Product.objects.get(id=product_id)
+
+    profile, created = Profile.objects.get_or_create(
+        user=request.user
     )
-    return redirect('order_summary', order_id=order.id)
+
+    return render(
+        request,
+        'order_summary.html',
+        {
+            'product': product,
+            'profile': profile,
+        }
+    )
 
 @login_required
 def order_summary(request, order_id):

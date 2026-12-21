@@ -187,6 +187,55 @@ class DoctorBookingForm(forms.ModelForm):
             'appointment_date',
             'appointment_time',
         ]
+## Today
+from django import forms
+from django.contrib.auth.models import User
+from .models import Profile
 
 
+class ProfileForm(forms.ModelForm):
+
+    username = forms.CharField(
+        max_length=150,
+        required=True
+    )
+
+    email = forms.EmailField(
+        required=True
+    )
+
+    class Meta:
+        model = Profile
+        fields = [
+            'username',
+            'email',
+            'phone',
+            'address',
+        ]
+
+    def __init__(self, *args, **kwargs):
+
+        self.user = kwargs.pop('user', None)
+
+        super().__init__(*args, **kwargs)
+
+        if self.user:
+            self.fields['username'].initial = self.user.username
+            self.fields['email'].initial = self.user.email
+
+    def save(self, commit=True):
+
+        profile = super().save(commit=False)
+
+        if self.user:
+
+            self.user.username = self.cleaned_data['username']
+            self.user.email = self.cleaned_data['email']
+
+            self.user.save()
+
+        if commit:
+            profile.save()
+
+        return profile
 

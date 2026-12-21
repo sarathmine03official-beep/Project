@@ -22,7 +22,7 @@ urlpatterns = [
     path("appointments/<int:id>/", views.appointment_details, name="appointment_detail"),
     path("appointments/<int:appointment_id>/assign/", views.assign_doctor, name="assign_doctor"),
 
-    path("profile/", views.profile, name="profile"),
+    # path("profile/", views.profile, name="profile"),
     path("goal_update/", views.goal_update, name='goal_update'),
     path('products/', views.product_list, name='product_list'),
     path('products/<int:id>/', views.product_detail, name='product_detail'),
@@ -73,4 +73,10 @@ urlpatterns = [
     views.create_booking,
     name='create_booking'
 ),
+    path(
+    "profile/",
+    views.profile_view,
+    name="profile"
+),
+
 ]
