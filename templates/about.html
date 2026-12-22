@@ -54,60 +54,150 @@
 
 
 
-  <section class="max-w-7xl mx-auto py-12 px-6">
-    <h2 class="text-3xl font-bold text-center text-blue-800 mb-10">
-      Our Hospital Locations
-    </h2>
 
-    <!-- Grid Layout -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- ==========================================
+     OUR HOSPITAL LOCATIONS
+========================================== -->
 
-      <!-- Card 1 -->
-      <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition overflow-hidden">
-        <img src="{% static 'hospitals/chennai.png' %}" alt="Chennai Hospital" class="w-full h-auto object-cover">
-        <div class="p-5">
-          <h3 class="text-lg font-semibold text-gray-800">Chennai</h3>
-          <p class="text-gray-600 text-sm mt-2">
-            State-of-the-art facility with advanced cardiac and oncology care.
-          </p>
-        </div>
-      </div>
+<section class="max-w-7xl mx-auto py-16 px-6">
 
-      <!-- Card 2 -->
-      <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition overflow-hidden">
-        <img src="{% static 'hospitals/coimbatore.png' %}" alt="Bangalore Hospital" class="w-full h-auto object-cover">
-        <div class="p-5">
-          <h3 class="text-lg font-semibold text-gray-800">Bangalore</h3>
-          <p class="text-gray-600 text-sm mt-2">
-            Multispeciality hospital offering neurology and orthopedics expertise.
-          </p>
-        </div>
-      </div>
+    <!-- Section Heading -->
+    <div class="text-center mb-12">
 
-      <!-- Card 3 -->
-      <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition overflow-hidden">
-        <img src="{% static 'hospitals/madurai.png' %}" alt="Delhi Hospital" class="w-full h-auto object-cover">
-        <div class="p-5">
-          <h3 class="text-lg font-semibold text-gray-800">Delhi</h3>
-          <p class="text-gray-600 text-sm mt-2">
-            Comprehensive emergency care and pediatric services.
-          </p>
-        </div>
-      </div>
+        <h2 class="text-3xl md:text-4xl font-bold text-blue-800 mb-4">
+            Our Hospital Locations
+        </h2>
 
-      <!-- Card 4 -->
-      <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition overflow-hidden">
-        <img src="{% static 'hospitals/vellore.png' %}" alt="Kolkata Hospital" class="w-full h-auto object-cover">
-        <div class="p-5">
-          <h3 class="text-lg font-semibold text-gray-800">Kolkata</h3>
-          <p class="text-gray-600 text-sm mt-2">
-            Renowned for radiology and dermatology treatments with modern equipment.
-          </p>
-        </div>
-      </div>
+        <p class="text-gray-600 text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
+            Delivering accessible and quality healthcare through our
+            hospital network. Our facilities are committed to providing
+            compassionate care and supporting healthier communities.
+        </p>
+
+        <div class="w-24 h-1 bg-blue-600 mx-auto mt-5 rounded-full"></div>
 
     </div>
-  </section>
+
+
+    <!-- Hospital Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+
+        <!-- Card 1 - Chennai -->
+        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+
+            <img src="{% static 'hospitals/chennai.png' %}"
+                 alt="Stanley Medical College Hospital Chennai"
+                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <div class="p-6">
+
+                <span class="text-blue-600 text-sm font-semibold uppercase tracking-wide">
+                    Tamil Nadu
+                </span>
+
+                <h3 class="text-xl font-bold text-gray-800 mt-2 mb-3">
+                    Chennai
+                </h3>
+
+                <p class="text-gray-600 text-sm leading-7">
+                    Stanley Medical College Hospital is a well-known
+                    government healthcare institution in Chennai,
+                    providing medical education, specialized treatment
+                    and healthcare services to the community.
+                </p>
+
+            </div>
+        </div>
+
+
+        <!-- Card 2 - Coimbatore -->
+        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+
+            <img src="{% static 'hospitals/coimbatore.png' %}"
+                 alt="Government Medical College Hospital Coimbatore"
+                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <div class="p-6">
+
+                <span class="text-blue-600 text-sm font-semibold uppercase tracking-wide">
+                    Tamil Nadu
+                </span>
+
+                <h3 class="text-xl font-bold text-gray-800 mt-2 mb-3">
+                    Coimbatore
+                </h3>
+
+                <p class="text-gray-600 text-sm leading-7">
+                    Government Medical College Hospital, Coimbatore,
+                    serves the region with comprehensive medical
+                    services, clinical care and healthcare education
+                    for the surrounding communities.
+                </p>
+
+            </div>
+        </div>
+
+
+        <!-- Card 3 - Madurai -->
+        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+
+            <img src="{% static 'hospitals/madurai.png' %}"
+                 alt="Government Rajaji Hospital Madurai"
+                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <div class="p-6">
+
+                <span class="text-blue-600 text-sm font-semibold uppercase tracking-wide">
+                    Tamil Nadu
+                </span>
+
+                <h3 class="text-xl font-bold text-gray-800 mt-2 mb-3">
+                    Madurai
+                </h3>
+
+                <p class="text-gray-600 text-sm leading-7">
+                    Government Rajaji Hospital is a major public
+                    healthcare institution in Madurai, providing
+                    medical treatment, emergency care and healthcare
+                    support to patients across the region.
+                </p>
+
+            </div>
+        </div>
+
+
+        <!-- Card 4 - Vellore -->
+        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+
+            <img src="{% static 'hospitals/vellore.png' %}"
+                 alt="Government Vellore Medical College Hospital"
+                 class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <div class="p-6">
+
+                <span class="text-blue-600 text-sm font-semibold uppercase tracking-wide">
+                    Tamil Nadu
+                </span>
+
+                <h3 class="text-xl font-bold text-gray-800 mt-2 mb-3">
+                    Vellore
+                </h3>
+
+                <p class="text-gray-600 text-sm leading-7">
+                    Government Vellore Medical College Hospital
+                    supports the healthcare needs of the community
+                    through medical services, patient care and
+                    healthcare education.
+                </p>
+
+            </div>
+        </div>
+
+
+    </div>
+
+</section>
 
   
 
